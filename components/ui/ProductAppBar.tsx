@@ -2,9 +2,9 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
-import { Feather } from '@expo/vector-icons';
 import { useTheme } from '@/constants/theme';
 import { textStyles, spacing } from '@/constants/tokens';
+import { Icon } from '@/components/ui/Icon';
 
 interface ProductAppBarProps {
   scrolled: SharedValue<number>;
@@ -35,25 +35,36 @@ export function ProductAppBar({
         pointerEvents="none"
       />
 
+      {/* Back button */}
       <TouchableOpacity onPress={onLeadingPress} style={styles.iconBtn} activeOpacity={0.7}>
-        <Feather name="arrow-left" size={22} color={colors.contentPrimary} />
+        <Icon name="arrowLeft" size={22} color={colors.contentPrimary} />
       </TouchableOpacity>
 
+      {/* Collapsed center — fades in on scroll */}
       <Animated.View style={[styles.middle, collapsedStyle]}>
-        <Text style={[textStyles.bodySmall, { color: colors.contentPrimary }]} numberOfLines={1}>
+        <Text style={[textStyles.headingSmall, { color: colors.contentPrimary }]} numberOfLines={1}>
           {name}
         </Text>
-        <View style={styles.priceRow}>
-          <Text style={[textStyles.headingSmall, { color: colors.contentPrimary }]}>{price}</Text>
-          <Text style={[textStyles.bodySmallHeavy, { color: changePositive ? colors.contentPositive : colors.contentNegative }]}>
-            {change}
-          </Text>
-        </View>
+        <Text
+          style={[textStyles.bodySmall, { color: changePositive ? colors.contentPositive : colors.contentNegative }]}
+          numberOfLines={1}
+        >
+          {price}  {change}
+        </Text>
       </Animated.View>
 
-      <TouchableOpacity style={styles.iconBtn} activeOpacity={0.7}>
-        <Feather name="more-vertical" size={22} color={colors.contentPrimary} />
-      </TouchableOpacity>
+      {/* Right actions — always visible */}
+      <View style={styles.rightActions}>
+        <TouchableOpacity style={styles.iconBtn} activeOpacity={0.7}>
+          <Icon name="alarm" size={22} color={colors.contentPrimary} />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.iconBtn} activeOpacity={0.7}>
+          <Icon name="bookmark" size={22} color={colors.contentPrimary} />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.iconBtn} activeOpacity={0.7}>
+          <Icon name="search" size={22} color={colors.contentPrimary} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -63,7 +74,7 @@ const styles = StyleSheet.create({
     height: 56,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.xs,
   },
   border: {
     top: undefined,
@@ -71,18 +82,18 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   iconBtn: {
-    width: 44,
-    height: 44,
+    width: 40,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },
   middle: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'flex-start',
+    paddingHorizontal: spacing.xs,
   },
-  priceRow: {
+  rightActions: {
     flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: spacing.xs,
+    alignItems: 'center',
   },
 });

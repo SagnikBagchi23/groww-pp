@@ -11,7 +11,7 @@ export default function ActivateScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.backgroundPrimary, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={[textStyles.headingBase, { color: colors.contentPrimary }]}>Activate US Stocks</Text>
+      <Text style={[textStyles.headingBase, { color: colors.contentPrimary }]}>Invest in Groww</Text>
       <Text onPress={back} style={[textStyles.bodyBase, { color: colors.contentAccent, marginTop: 16 }]}>← Go back</Text>
     </SafeAreaView>
   );

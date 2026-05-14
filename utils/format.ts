@@ -1,7 +1,7 @@
 import type { Timeframe } from './chart';
 
-export function fmtUsd(price: number): string {
-  return '$' + price.toLocaleString('en-US', {
+export function fmtInr(price: number): string {
+  return '₹' + price.toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -9,15 +9,14 @@ export function fmtUsd(price: number): string {
 
 export function fmtChange(diff: number, pct: number): string {
   const sign = diff >= 0 ? '+' : '';
-  const absDiff = Math.abs(diff).toLocaleString('en-US', {
+  const absDiff = Math.abs(diff).toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
   const absPct = Math.abs(pct).toFixed(2);
-  return `${sign}$${absDiff} (${diff >= 0 ? '+' : '-'}${absPct}%)`;
+  return `${sign}₹${absDiff} (${diff >= 0 ? '+' : '-'}${absPct}%)`;
 }
 
-// Build a human-readable time label for a given series index
 function timeLabel(tf: Timeframe, totalPoints: number, idx: number): string {
   const now = new Date();
   const t = idx / Math.max(totalPoints - 1, 1);
@@ -25,7 +24,7 @@ function timeLabel(tf: Timeframe, totalPoints: number, idx: number): string {
   if (tf === '1D') {
     const msAgo = (1 - t) * 6.5 * 60 * 60 * 1000;
     const d = new Date(now.getTime() - msAgo);
-    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+    return d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
   }
 
   const dayRanges: Record<Timeframe, number> = {
@@ -34,7 +33,7 @@ function timeLabel(tf: Timeframe, totalPoints: number, idx: number): string {
   };
   const daysAgo = (1 - t) * dayRanges[tf];
   const d = new Date(now.getTime() - daysAgo * 24 * 60 * 60 * 1000);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: tf !== '1D' && tf !== '1W' && tf !== '1M' ? 'numeric' : undefined });
+  return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: tf !== '1D' && tf !== '1W' && tf !== '1M' ? 'numeric' : undefined });
 }
 
 export function scrubTooltip(
@@ -44,7 +43,7 @@ export function scrubTooltip(
 ): { price: string; time: string } {
   const price = series[Math.min(Math.max(0, idx), series.length - 1)] ?? 0;
   return {
-    price: fmtUsd(price),
+    price: fmtInr(price),
     time: timeLabel(tf, series.length, idx),
   };
 }

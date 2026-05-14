@@ -12,6 +12,7 @@ export default function RootLayout() {
     Sohne: require('../assets/Sohne-Kraftig.otf'),
     GrowwSans: require('../assets/GrowwSans-Regular.otf'),
     GrowwSansMedium: require('../assets/GrowwSans-Medium.otf'),
+    GrowwHugeIcons: require('../assets/GrowwHuge-Rounded.ttf'),
   });
 
   if (!loaded) {

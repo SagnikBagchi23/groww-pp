@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/constants/theme';
 import { easing, motion } from '@/constants/tokens';
-import { fmtUsd, fmtChange } from '@/utils/format';
+import { fmtInr, fmtChange } from '@/utils/format';
 import { generateSeries, hashTf, type Timeframe } from '@/utils/chart';
 
 import { StatusBar } from '@/components/ui/StatusBar';
@@ -29,41 +29,43 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ActivateSheetContent, ACTIVATE_SHEET_HEIGHT } from '@/components/product/ActivateSheetContent';
 import { IPhoneMockup } from '@/components/product/IPhoneMockup';
 
-const SYMBOL = 'GOOG';
+// Billionbrains Garage Ventures (Groww) — listed on BSE
+const SYMBOL = 'GROWW.BO';
 const YF_QUOTE_URL = `https://query2.finance.yahoo.com/v8/finance/chart/${SYMBOL}?interval=1m&range=1d&includePrePost=false`;
 
 const COLLAPSE_THRESHOLD = 80;
 const SIMULATED_TOP_INSET = 59;
 
 const FALLBACK = {
-  ticker: 'GOOG',
-  name: 'Alphabet Class A',
-  initialPrice: 175.98,
-  sharesHeld: 10,
-  avgBuy: 163.50,
-  limitPrice: 165.00,
+  ticker: 'GROWW',
+  name: 'Groww',
+  initialPrice: 190.00,
+  sharesHeld: 50,
+  avgBuy: 148.00,
+  limitPrice: 140.00,
   performance: {
-    todayLow: 173.60,
-    todayHigh: 177.42,
-    todayLowPct: 40,
-    week52Low: 140.53,
-    week52High: 207.05,
-    week52Pct: 55,
-    openPrice: 174.80,
-    previousClose: 174.12,
-    todayVolume: '18,24,300',
+    todayLow: 182.70,
+    todayHigh: 190.75,
+    todayLowPct: 37,
+    week52Low: 100.00,
+    week52High: 227.00,
+    week52Pct: 43,
+    openPrice: 188.45,
+    previousClose: 188.45,
+    todayVolume: '42,27,913',
   },
   about: {
     rows: [
-      { label: 'CEO', value: 'Sundar Pichai' },
-      { label: 'Founded', value: '1998' },
-      { label: 'Symbol', value: 'GOOG' },
-      { label: 'Employees', value: '181,269' },
+      { label: 'CEO', value: 'Lalit Keshre' },
+      { label: 'Founded', value: '2016' },
+      { label: 'Symbol', value: 'GROWW' },
+      { label: 'Employees', value: '4,700+' },
     ] as const,
     description:
-      'Alphabet Inc. is a multinational technology conglomerate and the parent company of Google. ' +
-      'Founded in 1998 by Larry Page and Sergey Brin and headquartered in Mountain View, California, ' +
-      'Alphabet is one of the world\'s most valuable companies.',
+      'Groww, operated by Billionbrains Garage Ventures, is India\'s leading investment platform enabling ' +
+      'millions of retail investors to access mutual funds, stocks, ETFs, and US equities. ' +
+      'Founded in 2016 and headquartered in Bengaluru, Groww has rapidly grown into one of the most ' +
+      'trusted fintech brands in India.',
   },
 };
 
@@ -142,7 +144,7 @@ export default function ProductScreen() {
   const diff = end - start;
   const pct = (diff / start) * 100;
   const positive = diff >= 0;
-  const priceStr = fmtUsd(livePrice);
+  const priceStr = fmtInr(livePrice);
   const changeStr = fmtChange(diff, pct);
 
   const holdValue = livePrice * FALLBACK.sharesHeld;
@@ -240,8 +242,8 @@ export default function ProductScreen() {
 
         <HoldingsCard
           shares={FALLBACK.sharesHeld}
-          limitPrice={fmtUsd(FALLBACK.limitPrice)}
-          value={fmtUsd(holdValue)}
+          limitPrice={fmtInr(FALLBACK.limitPrice)}
+          value={fmtInr(holdValue)}
           change={fmtChange(holdDiff, holdPct)}
           changePositive={holdDiff >= 0}
         />
@@ -264,7 +266,7 @@ export default function ProductScreen() {
       </Animated.ScrollView>
 
       <StickyCTA atBottom={!hasOverflow || atBottom}>
-        <Button onPress={() => setSheetOpen(true)}>Activate US Stocks</Button>
+        <Button onPress={() => setSheetOpen(true)}>Invest now</Button>
       </StickyCTA>
 
       <BottomSheet

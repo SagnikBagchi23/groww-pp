@@ -32,10 +32,10 @@ export function ActivateSheetContent({ onStart }: ActivateSheetContentProps) {
       <IlloPlaceholder />
       <View style={styles.copy}>
         <Text style={[textStyles.headingLarge, styles.center, { color: colors.contentPrimary }]}>
-          Activate US Stocks
+          Invest in Groww
         </Text>
         <Text style={[textStyles.bodyBase, styles.center, { color: colors.contentSecondary }]}>
-          Start onboarding to buy your first US stock on Groww. It'll just take a minute.
+          Get early access to Groww shares and be part of India's investing revolution.
         </Text>
       </View>
       <StickyCTA noDivider style={{ alignSelf: 'stretch' }}>

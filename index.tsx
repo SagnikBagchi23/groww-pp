@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/constants/theme';
 import { easing, motion } from '@/constants/tokens';
-import { fmtUsd, fmtChange } from '@/utils/format';
+import { fmtInr, fmtChange } from '@/utils/format';
 import { generateSeries, hashTf, type Timeframe } from '@/utils/chart';
 
 import { StatusBar } from '@/components/ui/StatusBar';
@@ -29,7 +29,7 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ActivateSheetContent, ACTIVATE_SHEET_HEIGHT } from '@/components/product/ActivateSheetContent';
 import { IPhoneMockup } from '@/components/product/IPhoneMockup';
 
-const SYMBOL = 'GOOG';
+const SYMBOL = 'RELIANCE.NS';
 const YF_QUOTE_URL = `https://query2.finance.yahoo.com/v8/finance/chart/${SYMBOL}?interval=1m&range=1d&includePrePost=false`;
 
 const COLLAPSE_THRESHOLD = 80;
@@ -39,7 +39,7 @@ const SIMULATED_TOP_INSET = 59;
 
 // Static fallback while the API loads
 const FALLBACK = {
-  ticker: 'GOOG',
+  ticker: 'RELIANCE',
   name: 'Alphabet Class A',
   initialPrice: 175.98,
   sharesHeld: 10,
@@ -60,7 +60,7 @@ const FALLBACK = {
     rows: [
       { label: 'CEO', value: 'Sundar Pichai' },
       { label: 'Founded', value: '1998' },
-      { label: 'Symbol', value: 'GOOG' },
+      { label: 'Symbol', value: 'RELIANCE' },
       { label: 'Employees', value: '181,269' },
     ] as const,
     description:
@@ -148,7 +148,7 @@ export default function ProductScreen() {
   const diff = end - start;
   const pct = (diff / start) * 100;
   const positive = diff >= 0;
-  const priceStr = fmtUsd(livePrice);
+  const priceStr = fmtInr(livePrice);
   const changeStr = fmtChange(diff, pct);
 
   // ── Holdings
@@ -251,8 +251,8 @@ export default function ProductScreen() {
 
         <HoldingsCard
           shares={FALLBACK.sharesHeld}
-          limitPrice={fmtUsd(FALLBACK.limitPrice)}
-          value={fmtUsd(holdValue)}
+          limitPrice={fmtInr(FALLBACK.limitPrice)}
+          value={fmtInr(holdValue)}
           change={fmtChange(holdDiff, holdPct)}
           changePositive={holdDiff >= 0}
         />

@@ -26,7 +26,7 @@ import {
   type ChartPoint,
   type Timeframe,
 } from '@/utils/chart';
-import { fmtUsd, scrubTooltip } from '@/utils/format';
+import { fmtInr, scrubTooltip } from '@/utils/format';
 import { IconButton } from '@/components/ui/IconButton';
 import SvgCanvas from './SvgCanvas';
 
@@ -71,7 +71,7 @@ export function StockChart({
   initialPrice,
   activeTf,
   positive,
-  symbol = 'GOOG',
+  symbol = 'RELIANCE.NS',
   onSeriesChange,
 }: ChartProps) {
   const { colors } = useTheme();
@@ -96,7 +96,7 @@ export function StockChart({
 
   const scrubActive = useSharedValue(0);
   const scrubIdx = useSharedValue(MORPH_N - 1);
-  const [tooltipText, setTooltipText] = useState({ price: fmtUsd(initialPrice), time: '' });
+  const [tooltipText, setTooltipText] = useState({ price: fmtInr(initialPrice), time: '' });
   const tooltipW = useSharedValue(0);
 
   const currentPoints = useDerivedValue<ChartPoint[]>(() => {

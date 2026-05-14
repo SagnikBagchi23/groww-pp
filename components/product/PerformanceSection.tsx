@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '@/constants/theme';
 import { textStyles, spacing, radius } from '@/constants/tokens';
 import { Icon } from '@/components/ui/Icon';
-import { fmtUsd } from '@/utils/format';
+import { fmtInr } from '@/utils/format';
 
 interface PerfRow {
   lowLabel: string;
@@ -31,16 +31,16 @@ export function PerformanceSection(props: PerformanceSectionProps) {
   const rows: PerfRow[] = [
     {
       lowLabel: "Today's low",
-      lowValue: fmtUsd(props.todayLow),
+      lowValue: fmtInr(props.todayLow),
       highLabel: "Today's high",
-      highValue: fmtUsd(props.todayHigh),
+      highValue: fmtInr(props.todayHigh),
       markerPct: props.todayMarkerPct,
     },
     {
       lowLabel: '52 week low',
-      lowValue: fmtUsd(props.week52Low),
+      lowValue: fmtInr(props.week52Low),
       highLabel: '52 week high',
-      highValue: fmtUsd(props.week52High),
+      highValue: fmtInr(props.week52High),
       markerPct: props.week52MarkerPct,
     },
   ];
@@ -84,11 +84,11 @@ export function PerformanceSection(props: PerformanceSectionProps) {
       <View style={styles.triplet}>
         <View style={styles.cell}>
           <Text style={[textStyles.bodySmall, { color: colors.contentSecondary }]}>Open price</Text>
-          <Text style={[textStyles.bodyBaseHeavy, { color: colors.contentPrimary }]}>{fmtUsd(props.openPrice)}</Text>
+          <Text style={[textStyles.bodyBaseHeavy, { color: colors.contentPrimary }]}>{fmtInr(props.openPrice)}</Text>
         </View>
         <View style={styles.cell}>
           <Text style={[textStyles.bodySmall, { color: colors.contentSecondary }]}>Previous close</Text>
-          <Text style={[textStyles.bodyBaseHeavy, { color: colors.contentPrimary }]}>{fmtUsd(props.previousClose)}</Text>
+          <Text style={[textStyles.bodyBaseHeavy, { color: colors.contentPrimary }]}>{fmtInr(props.previousClose)}</Text>
         </View>
         <View style={[styles.cell, { alignItems: 'flex-end' }]}>
           <Text style={[textStyles.bodySmall, { color: colors.contentSecondary }]}>Today's volume</Text>
