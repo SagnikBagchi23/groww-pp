@@ -1,23 +1,40 @@
 import React from 'react';
-import { Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Text, TouchableOpacity, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '@/constants/theme';
 import { textStyles, spacing, radius } from '@/constants/tokens';
+
+type Variant = 'buy' | 'sell' | 'sip';
 
 interface ButtonProps {
   onPress?: () => void;
   children: string;
   disabled?: boolean;
+  variant?: Variant;
+  style?: StyleProp<ViewStyle>;
 }
 
-export function Button({ onPress, children, disabled = false }: ButtonProps) {
+export function Button({ onPress, children, disabled = false, variant = 'buy', style }: ButtonProps) {
   const { colors } = useTheme();
+
+  const bg = disabled
+    ? colors.contentDisabled
+    : variant === 'sell'
+    ? colors.contentNegative
+    : variant === 'sip'
+    ? colors.backgroundSurfaceZ2
+    : colors.contentPositive;
 
   return (
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
       activeOpacity={0.85}
-      style={[styles.btn, { backgroundColor: disabled ? colors.contentDisabled : colors.contentAccent }]}
+      style={[
+        styles.btn,
+        { backgroundColor: bg },
+        variant === 'sip' ? { borderWidth: 1, borderColor: colors.borderPrimary } : null,
+        style,
+      ]}
     >
       <Text style={styles.label}>{children}</Text>
     </TouchableOpacity>

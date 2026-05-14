@@ -266,7 +266,11 @@ export default function ProductScreen() {
       </Animated.ScrollView>
 
       <StickyCTA atBottom={!hasOverflow || atBottom}>
-        <Button onPress={() => setSheetOpen(true)}>Invest now</Button>
+        <View style={styles.dockRow}>
+          <Button variant="sip" style={styles.sipBtn}>SIP</Button>
+          <Button variant="sell" style={styles.growBtn}>Sell</Button>
+          <Button variant="buy" style={styles.growBtn} onPress={() => setSheetOpen(true)}>Buy</Button>
+        </View>
       </StickyCTA>
 
       <BottomSheet
@@ -302,5 +306,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#E8EAED',
+  },
+  dockRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  sipBtn: {
+    paddingHorizontal: 0,
+    width: 56,
+  },
+  growBtn: {
+    flex: 1,
+    paddingHorizontal: 0,
   },
 });
