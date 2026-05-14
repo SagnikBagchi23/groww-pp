@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   useAnimatedScrollHandler,
   useDerivedValue,
@@ -27,11 +27,15 @@ import { AboutSection } from '@/components/product/AboutSection';
 import { StickyCTA } from '@/components/product/StickyCTA';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ActivateSheetContent, ACTIVATE_SHEET_HEIGHT } from '@/components/product/ActivateSheetContent';
+import { IPhoneMockup } from '@/components/product/IPhoneMockup';
 
 const SYMBOL = 'GOOG';
 const YF_QUOTE_URL = `https://query2.finance.yahoo.com/v8/finance/chart/${SYMBOL}?interval=1m&range=1d&includePrePost=false`;
 
 const COLLAPSE_THRESHOLD = 80;
+
+// Simulated iPhone 15 status bar / Dynamic Island clearance
+const SIMULATED_TOP_INSET = 59;
 
 // Static fallback while the API loads
 const FALLBACK = {
@@ -93,6 +97,9 @@ export default function ProductScreen() {
   const { colors } = useTheme();
   const { back, push } = useRouter();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+
+  const isWide = width > 480;
 
   const [activeTf, setActiveTf] = useState<Timeframe>('1D');
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -190,8 +197,12 @@ export default function ProductScreen() {
     },
   });
 
-  return (
-    <View style={[styles.container, { backgroundColor: colors.backgroundPrimary, paddingTop: insets.top }]}>
+  // On wide screens the safe-area inset is meaningless inside the mockup;
+  // use a fixed value that matches the iPhone 15 Dynamic Island clearance.
+  const topInset = isWide ? SIMULATED_TOP_INSET : insets.top;
+
+  const phoneContent = (
+    <View style={[styles.container, { backgroundColor: colors.backgroundPrimary, paddingTop: topInset }]}>
       <StatusBar scrolled={scrolled} />
 
       <ProductAppBar
@@ -281,10 +292,26 @@ export default function ProductScreen() {
       </BottomSheet>
     </View>
   );
+
+  if (isWide) {
+    return (
+      <View style={styles.desktopWrapper}>
+        <IPhoneMockup>{phoneContent}</IPhoneMockup>
+      </View>
+    );
+  }
+
+  return phoneContent;
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  desktopWrapper: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#E8EAED',
   },
 });
