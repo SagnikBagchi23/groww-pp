@@ -21,8 +21,12 @@ export function Button({ onPress, children, disabled = false, variant = 'buy', s
     : variant === 'sell'
     ? colors.contentNegative
     : variant === 'sip'
-    ? colors.backgroundSurfaceZ2
+    ? 'transparent'
     : colors.contentPositive;
+
+  const labelColor = disabled || variant !== 'sip'
+    ? colors.contentOnColour
+    : colors.contentPrimary;
 
   return (
     <TouchableOpacity
@@ -36,21 +40,20 @@ export function Button({ onPress, children, disabled = false, variant = 'buy', s
         style,
       ]}
     >
-      <Text style={styles.label}>{children}</Text>
+      <Text style={[styles.label, { color: labelColor }]}>{children}</Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   btn: {
-    height: 52,
-    borderRadius: radius.lg,
+    height: 48,
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xxl,
   },
   label: {
     ...textStyles.bodyLargeHeavy,
-    color: '#FFFFFF',
   },
 });
