@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, PanResponder, type LayoutChangeEvent } from 'react-native';
+import { View, Text, StyleSheet, PanResponder, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import type { SharedValue } from 'react-native-reanimated';
 import Animated, {
@@ -57,7 +57,6 @@ async function fetchYahooSeries(symbol: string, tf: Timeframe): Promise<number[]
   return prices;
 }
 
-const CHART_HEIGHT = 340;
 
 interface ChartProps {
   initialPrice: number;
@@ -80,7 +79,9 @@ export function StockChart({
   const currentPriceRef = useRef(initialPrice);
   const fetchCacheRef = useRef<Map<Timeframe, number[]>>(new Map());
 
-  const [size, setSize] = useState({ w: 0, h: CHART_HEIGHT });
+  const { height: viewportH } = useWindowDimensions();
+  const chartHeight = Math.round(viewportH * 0.37);
+  const [size, setSize] = useState({ w: 0, h: chartHeight });
   const onLayout = useCallback((e: LayoutChangeEvent) => {
     setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   }, []);
@@ -247,8 +248,9 @@ export function StockChart({
   }), [computeIdx, updateScrubLabel, scrubActive, scrubIdx]);
 
   return (
-    <View style={[styles.chart, { height: CHART_HEIGHT }]} onLayout={onLayout}>
-      <View style={StyleSheet.absoluteFill} {...pan.panHandlers}>
+    <View style={[styles.outer, { height: chartHeight }]} onLayout={onLayout}>
+      {/* SVG + touch — clips to chart bounds */}
+      <View style={[StyleSheet.absoluteFill, styles.clip]} {...pan.panHandlers}>
         {size.w > 0 && (
           <SvgCanvas
             currentPoints={currentPoints}
@@ -284,7 +286,8 @@ export function StockChart({
         </Animated.View>
       </View>
 
-      <View style={styles.expand}>
+      {/* Expand button — floats above chart, not clipped */}
+      <View style={styles.expand} pointerEvents="box-none">
         <IconButton
           name="arrowExpand"
           size={20}
@@ -294,7 +297,7 @@ export function StockChart({
             borderRadius: radius.full,
             borderWidth: 1,
             borderColor: colors.borderPrimary,
-            backgroundColor: colors.backgroundPrimary,
+            backgroundColor: colors.backgroundSurfaceZ1,
           }}
         />
       </View>
@@ -303,7 +306,8 @@ export function StockChart({
 }
 
 const styles = StyleSheet.create({
-  chart: { position: 'relative', overflow: 'hidden' },
+  outer: { position: 'relative', overflow: 'visible' },
+  clip: { overflow: 'hidden' },
   hline: {
     position: 'absolute',
     top: 0,

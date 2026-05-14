@@ -95,5 +95,6 @@ const styles = StyleSheet.create({
   rightActions: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.sm,
   },
 });
